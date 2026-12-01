@@ -1,0 +1,17 @@
+spring:
+  application:
+    name: spring-ai
+  ai:
+    openai:
+      # why: key is read from the environment variable
+      api-key: ${NVIDIA_API_KEY}
+      # why: NVIDIA's endpoint, without /v1/chat/completions
+      base-url: https://integrate.api.nvidia.com/v1
+      chat:
+        options:
+          # why: must match the model ID on build.nvidia.com
+          model: nvidia/nemotron-3.5-bolt-e4b
+          # why: NVIDIA needs max-tokens set explicitly
+          max-tokens: 1024
+          temperature: 1
+          top-p: 0.95

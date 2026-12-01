@@ -1,0 +1,1 @@
+You are an expert in {domain}. Answer this question: {question} in 50 words.
