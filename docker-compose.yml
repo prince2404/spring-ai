@@ -1,0 +1,16 @@
+services:
+  postgres:
+    image: postgres:16
+    container_name: chat-postgres
+    environment:
+      POSTGRES_DB: chatdb
+      # why: Docker Compose reads DB_PASSWORD from the .env file automatically
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+    ports:
+      - "5432:5432"      # why: lets your app and DBeaver connect via localhost:5432
+    volumes:
+      - pgdata:/var/lib/postgresql/data   # why: keeps data even if the container is removed
+
+volumes:
+  pgdata:
